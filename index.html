@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050608" />
+  <title>Zolo Tours &amp; Travels — Interactive 3D Travel Agency Platform</title>
+  <meta name="description" content="Explore Earth in 3D with Zolo Tours & Travels. Discover international & domestic destinations, holiday packages, group tours, travel services, and custom trip planning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="mode-orbit">
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-label="Loading Zolo 3D Earth">
+    <div class="preloader-aura"></div>
+    <div class="preloader-count" id="preloader-count" aria-live="polite">
+      <span id="preloader-value">0</span><span class="percent">%</span>
+    </div>
+    <div class="preloader-hint">Click anywhere to skip</div>
+  </div>
+
+  <!-- Floating Brand Mark that docks into top-left after preload -->
+  <button class="floating-logo" id="floating-logo" type="button" aria-label="Zolo Tours and Travels — Return to Earth">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.9"/>
+      <ellipse cx="24" cy="24" rx="10" ry="20" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55"/>
+      <path d="M5.5 24H42.5" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
+      <path d="M13 15.5L35 15.5L14 32.5H36" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="35" cy="15.5" r="2.3" fill="#42e6d5"/>
+    </svg>
+    <span class="logo-wordmark">
+      <strong>ZOLO</strong>
+      <small>TOURS &amp; TRAVELS</small>
+    </span>
+  </button>
+
+  <!-- Global Fixed Pill Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-spacer" aria-hidden="true"></div>
+    <nav class="pill-nav" aria-label="Primary navigation">
+      <button class="nav-pill active" data-view="orbit" data-i18n="nav.globe" type="button">Globe</button>
+      <button class="nav-pill" data-view="discover" data-i18n="nav.discover" type="button">Discover</button>
+      <button class="nav-pill" data-view="destinations" data-i18n="nav.destinations" type="button">Destinations</button>
+      <button class="nav-pill" data-view="search-hub" data-i18n="nav.book" type="button">Book</button>
+      <button class="nav-pill" data-view="packages" data-i18n="nav.packages" type="button">Packages</button>
+      <button class="nav-pill" data-view="services" data-i18n="nav.services" type="button">Services</button>
+      <div class="mega-dropdown-wrap">
+        <button class="nav-pill" id="mega-toggle-btn" data-i18n="nav.more" type="button">Portals ▾</button>
+        <div class="mega-menu" id="mega-menu" aria-label="Full platform directory">
+          <div class="mega-col">
+            <p class="mega-col-title">Travel &amp; Tools</p>
+            <button type="button" data-route="/search">Multi-Service Search</button>
+            <button type="button" data-route="/booking">4-Stage Checkout</button>
+            <button type="button" data-route="/group-tours">Group Tours</button>
+            <button type="button" data-route="/visa">Visa Assistance</button>
+            <button type="button" data-route="/forex">Forex &amp; Converter</button>
+            <button type="button" data-route="/offers">Offers &amp; Coupons</button>
+          </div>
+          <div class="mega-col">
+            <p class="mega-col-title">Company &amp; Guides</p>
+            <button type="button" data-route="/enquiry">Trip Planner (8-Step)</button>
+            <button type="button" data-route="/blog">Travel Journal</button>
+            <button type="button" data-route="/about">About Zolo</button>
+            <button type="button" data-route="/faq">FAQs &amp; Support</button>
+            <button type="button" data-route="/contact">Contact Us</button>
+            <button type="button" data-route="/privacy-policy">Legal Policies</button>
+          </div>
+          <div class="mega-col">
+            <p class="mega-col-title">Portals (Demo)</p>
+            <button type="button" data-route="/auth/login">Customer Sign In</button>
+            <button type="button" data-route="/dashboard">Customer Dashboard</button>
+            <button type="button" data-route="/dashboard/bookings">My Bookings &amp; PDFs</button>
+            <button type="button" data-route="/b2b/login">B2B Agent Login</button>
+            <button type="button" data-route="/b2b">B2B Agent Portal</button>
+            <button type="button" data-route="/admin">Admin Operations</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <select class="header-select" id="global-currency-select" aria-label="Select currency">
+        <option value="INR">INR ₹</option>
+        <option value="USD">USD $</option>
+        <option value="EUR">EUR €</option>
+        <option value="GBP">GBP £</option>
+        <option value="AED">AED</option>
+        <option value="SGD">SGD</option>
+      </select>
+      <select class="header-select header-select--lang" id="global-lang-select" aria-label="Select language">
+        <option value="en">EN</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ml">മലയാളം</option>
+        <option value="te">తెలుగు</option>
+      </select>
+      <button class="icon-pill" id="open-search-btn" type="button" aria-label="Search destinations, packages and services" title="Search (Ctrl+K)">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-pill" id="open-wishlist-btn" type="button" aria-label="Open wishlist" title="Saved Wishlist">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.4s-6.3-3.7-6.3-8.1A3.6 3.6 0 0 1 10 6.1a3.6 3.6 0 0 1 6.3 2.2c0 4.4-6.3 8.1-6.3 8.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="wishlist-badge" id="wishlist-badge" hidden>0</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">Menu</button>
+      <button class="cta-pill" id="open-booking-btn" data-i18n="cta.plan" type="button">Plan Trip</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Sheet -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner" style="max-height:86vh;overflow-y:auto;">
+      <button class="mobile-link" data-route="/" type="button">01 — 3D Globe</button>
+      <button class="mobile-link" data-route="/discover" type="button">02 — Discover Hub</button>
+      <button class="mobile-link" data-route="/destinations" type="button">03 — Destinations</button>
+      <button class="mobile-link" data-route="/search" type="button">04 — Search &amp; Book</button>
+      <button class="mobile-link" data-route="/packages" type="button">05 — Holiday Packages</button>
+      <button class="mobile-link" data-route="/services" type="button">06 — Services (22)</button>
+      <button class="mobile-link" data-route="/visa" type="button">07 — Visa &amp; Forex</button>
+      <button class="mobile-link" data-route="/group-tours" type="button">08 — Group Tours</button>
+      <button class="mobile-link" data-route="/offers" type="button">09 — Offers &amp; Blog</button>
+      <button class="mobile-link" data-route="/enquiry" type="button">10 — Trip Planner</button>
+      <button class="mobile-link" data-route="/dashboard" type="button">11 — Customer Portal</button>
+      <button class="mobile-link" data-route="/b2b" type="button">12 — B2B Agent Portal</button>
+      <button class="mobile-link" data-route="/admin" type="button">13 — Admin Console</button>
+      <button class="mobile-book-btn" id="mobile-book-btn" type="button">Plan &amp; Enquire Now</button>
+    </div>
+  </div>
+
+  <!-- PRIMARY 3D EARTH CANVAS STAGE -->
+  <div class="globe-stage" id="globe-stage" aria-label="Interactive 3D Earth with tourist hotspots">
+    <canvas id="earth-canvas"></canvas>
+    <div class="webgl-fallback" id="webgl-fallback" hidden>
+      <div class="fallback-orb"></div>
+      <p>Interactive 3D view unavailable — explore all destinations via the navigation above.</p>
+    </div>
+    <div class="globe-vignette" aria-hidden="true"></div>
+    <!-- Synchronized Expanding Portal Iris Ring Overlay -->
+    <div class="portal-iris-ring" id="portal-iris-ring" aria-hidden="true"></div>
+    <!-- Projected 2D hotspot pins synced to exact 3D Earth surface coordinates -->
+    <div class="hotspot-layer" id="hotspot-layer" aria-label="Tourist spot markers"></div>
+  </div>
+
+  <!-- HERO ORBIT HUD -->
+  <main class="orbit-hud" id="orbit-hud">
+    <!-- Left Vertical Destination Selector -->
+    <aside class="dest-rail" aria-label="Global hotspots">
+      <div class="rail-eyebrow">HOTSPOTS [10]</div>
+      <div class="rail-list" id="rail-list"></div>
+    </aside>
+
+    <!-- Right-side Floating 3D Tilt Portal Window -->
+    <section class="portal-widget" id="portal-widget" aria-label="Featured destination portal">
+      <div class="portal-heading">
+        <span>Featured:</span>
+        <span><span id="portal-number">[01]</span> <strong id="portal-name">Paris</strong></span>
+      </div>
+      <button class="portal-card" id="portal-card" type="button" data-cursor="Enter" aria-label="Enter Paris">
+        <img id="portal-img" src="./images/cards/paris.webp" alt="Featured destination" />
+        <div class="portal-scrim"></div>
+        <div class="portal-glare"></div>
+        <div class="portal-meta">
+          <span class="portal-coords" id="portal-coords">48.85° N · 2.35° E</span>
+          <span class="portal-tag" id="portal-price">From $2,490</span>
+        </div>
+        <span class="portal-badge">Enter Spot</span>
+      </button>
+    </section>
+
+    <!-- Bottom Row: Giant Condensed Display Title + Hairline Fact Table -->
+    <section class="hero-bottom" aria-live="polite">
+      <div class="hero-title-block">
+        <div class="hero-eyebrow" id="hero-eyebrow">ZOLO TOURS &amp; TRAVELS · LIVE 3D ATLAS</div>
+        <h1 class="hero-title" id="hero-title">ZOLO</h1>
+        <p class="hero-subtitle" id="hero-subtitle">Spin the planet. Click any glowing beacon to travel inside.</p>
+      </div>
+      <dl class="fact-sheet" id="hero-facts"></dl>
+    </section>
+
+    <!-- Orbit Control Chips cleanly centered beneath the pill navbar -->
+    <div class="orbit-controls">
+      <button class="control-chip" id="toggle-rotate-btn" type="button" aria-pressed="false">
+        <span class="status-dot"></span>
+        <span id="rotate-label">Auto-Rotate</span>
+      </button>
+      <button class="control-chip" id="reset-orbit-btn" type="button">Reset View</button>
+      <button class="control-chip control-chip--accent" id="explore-all-btn" type="button">All 20 Spots ↗</button>
+      <button class="control-chip" id="open-discover-chip" type="button">Discover Hub ↓</button>
+    </div>
+  </main>
+
+  <!-- INSIDE-THE-DESTINATION 3D EXPERIENCE PORTAL (Synchronized Circular Iris Reveal!) -->
+  <section class="destination-view" id="destination-view" aria-hidden="true" aria-label="Destination detail experience">
+    <div class="dest-backdrop-wrap" id="dest-backdrop-wrap">
+      <img class="dest-backdrop-img is-active" id="dest-backdrop-a" src="./images/hero/paris.webp" alt="" decoding="async" />
+      <img class="dest-backdrop-img" id="dest-backdrop-b" alt="" decoding="async" />
+      <div class="dest-backdrop-shade"></div>
+    </div>
+
+    <div class="dest-scroll" id="dest-scroll">
+      <div class="dest-topbar">
+        <button class="back-orbit-btn" id="back-orbit-btn" type="button" data-cursor="Orbit">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Return to Earth</span>
+        </button>
+        <div class="dest-nav-pair">
+          <button class="dest-jump-btn" id="dest-prev-btn" type="button" aria-label="Previous destination">← Prev</button>
+          <span class="dest-counter" id="dest-counter">01 / 20</span>
+          <button class="dest-jump-btn" id="dest-next-btn" type="button" aria-label="Next destination">Next →</button>
+        </div>
+      </div>
+
+      <!-- Hero Inside View -->
+      <div class="dest-hero">
+        <div class="dest-hero-left">
+          <div class="dest-coords-pill" id="dest-coords-pill">48.85° N · 2.35° E · EUROPE</div>
+          <h2 class="dest-hero-title" id="dest-hero-title">PARIS</h2>
+          <p class="dest-hero-tagline" id="dest-hero-tagline"></p>
+          <div class="dest-cta-row">
+            <button class="primary-pill-btn" id="dest-book-btn" type="button" data-cursor="Enquire">Enquire About This Trip</button>
+            <button class="ghost-pill-btn" id="dest-wishlist-btn" type="button">♡ Save to Wishlist</button>
+            <button class="ghost-pill-btn" id="dest-pin-btn" type="button">View Pin on Globe</button>
+          </div>
+        </div>
+
+        <div class="dest-hero-right">
+          <div class="dest-3d-frame tilt-3d" id="dest-3d-frame" data-tilt="14">
+            <img id="dest-frame-img" src="./images/cards/paris.webp" alt="" />
+            <div class="tilt-glare"></div>
+            <div class="dest-frame-caption">
+              <span id="dest-frame-code">CDG</span>
+              <span id="dest-frame-weather">18°C · Clear</span>
+            </div>
+          </div>
+          <dl class="fact-sheet dest-fact-sheet" id="dest-facts"></dl>
+        </div>
+      </div>
+
+      <!-- Destination Content Tabs -->
+      <div class="dest-tabs" role="tablist" aria-label="Destination sections">
+        <button class="dest-tab active" data-dtab="overview" type="button">Overview</button>
+        <button class="dest-tab" data-dtab="attractions" type="button">Attractions &amp; Dining</button>
+        <button class="dest-tab" data-dtab="packages" type="button">Packages</button>
+        <button class="dest-tab" data-dtab="itinerary" type="button">Itinerary</button>
+        <button class="dest-tab" data-dtab="gallery" type="button">Gallery</button>
+        <button class="dest-tab" data-dtab="travel-info" type="button">Travel Info</button>
+        <button class="dest-tab" data-dtab="faq" type="button">FAQs</button>
+      </div>
+
+      <div class="dest-tab-panels">
+        <div class="dest-tab-pane is-active" data-dpane="overview">
+          <p class="dest-description" id="dest-description"></p>
+          <div class="highlights-grid" id="dest-highlights"></div>
+        </div>
+        <div class="dest-tab-pane" data-dpane="attractions">
+          <div class="info-columns-2" id="dest-attractions-wrap"></div>
+        </div>
+        <div class="dest-tab-pane" data-dpane="packages">
+          <div class="cards-grid-3d" id="dest-related-packages"></div>
+        </div>
+        <div class="dest-tab-pane" data-dpane="itinerary">
+          <div class="itinerary-grid" id="dest-itinerary"></div>
+        </div>
+        <div class="dest-tab-pane" data-dpane="gallery">
+          <div class="gallery-grid" id="dest-gallery"></div>
+        </div>
+        <div class="dest-tab-pane" data-dpane="travel-info">
+          <div class="info-columns-2" id="dest-travel-info"></div>
+        </div>
+        <div class="dest-tab-pane" data-dpane="faq">
+          <div class="faq-list" id="dest-faqs"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Next Portal CTA -->
+      <div class="dest-next-strip">
+        <div class="dest-next-info">
+          <span class="section-index">NEXT DESTINATION</span>
+          <h4 id="dest-next-title">SANTORINI</h4>
+        </div>
+        <button class="dest-next-portal tilt-3d" id="dest-next-portal" type="button" data-tilt="12" data-cursor="Jump">
+          <img id="dest-next-img" src="./images/cards/santorini.webp" alt="" />
+          <div class="tilt-glare"></div>
+          <span>Jump Next →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED 3D AGENCY HUB OVERLAY -->
+  <section class="panel-overlay" id="panel-overlay" aria-hidden="true">
+    <div class="panel-scroll" id="panel-scroll">
+
+      <!-- 1. DISCOVER HUB (Expanded Travel Agency Homepage Sections) -->
+      <div class="panel-view" data-panel="discover">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">ZOLO TRAVEL AGENCY ECOSYSTEM</div>
+            <h2 class="panel-title">DISCOVER</h2>
+          </div>
+          <p class="panel-lead">A curated gateway uniting international icons, domestic Indian escapes, specialized collections, and end-to-end travel services.</p>
+        </div>
+
+        <div class="demo-banner">
+          <span>INFO</span>
+          <p>Sample itineraries, indicative pricing, and illustrative guest stories are shown in this preview build. Connect live supplier APIs before taking confirmed bookings.</p>
+        </div>
+
+        <!-- Promo Hero Split Banner -->
+        <div class="promo-hero-grid" id="discover-promo-grid"></div>
+
+        <!-- Trending Destinations Carousel -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">01 / GLOBAL &amp; DOMESTIC</span><h3>Trending Destinations</h3></div>
+            <button class="link-pill" data-jump-panel="destinations" type="button">Explore All 20 →</button>
+          </div>
+          <div class="horizontal-strip" id="discover-trending-strip"></div>
+        </div>
+
+        <!-- Domestic vs International Highlights -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">02 / INDIA SPOTLIGHT</span><h3>Popular Domestic Escapes</h3></div>
+            <button class="link-pill" id="jump-domestic-btn" type="button">Filter Domestic →</button>
+          </div>
+          <div class="cards-grid-3d" id="discover-domestic-grid"></div>
+        </div>
+
+        <!-- Curated Travel Collections -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">03 / COLLECTIONS</span><h3>Handpicked Holiday Themes</h3></div>
+            <button class="link-pill" data-jump-panel="groups" type="button">View Collections →</button>
+          </div>
+          <div class="collections-grid" id="discover-collections-grid"></div>
+        </div>
+
+        <!-- Featured Holiday Packages -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">04 / MOST REQUESTED</span><h3>Featured Holiday Packages</h3></div>
+            <button class="link-pill" data-jump-panel="packages" type="button">All Packages →</button>
+          </div>
+          <div class="cards-grid-3d" id="discover-packages-grid"></div>
+        </div>
+
+        <!-- Why Choose Zolo -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">05 / THE ZOLO DIFFERENCE</span><h3>Why Travel With Zolo</h3></div>
+          </div>
+          <div class="why-grid" id="discover-why-grid"></div>
+        </div>
+
+        <!-- Strong Closing CTA -->
+        <div class="hub-cta-banner tilt-3d" data-tilt="6">
+          <div class="tilt-glare"></div>
+          <div>
+            <span class="section-index">READY FOR TAKEOFF</span>
+            <h3>Design your next journey from Earth orbit to arrival.</h3>
+          </div>
+          <div class="hub-cta-actions">
+            <button class="primary-pill-btn" data-jump-panel="planner" type="button">Open 6-Step Trip Planner</button>
+            <button class="ghost-pill-btn" id="discover-enquire-btn" type="button">Request a Quote</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. COMPREHENSIVE DESTINATIONS EXPLORER -->
+      <div class="panel-view" data-panel="destinations">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">GLOBAL &amp; DOMESTIC ATLAS · 20 DESTINATIONS</div>
+            <h2 class="panel-title">DESTINATIONS</h2>
+          </div>
+          <div class="explorer-scope-tabs" id="dest-scope-tabs">
+            <button class="filter-pill active" data-scope="All" type="button">All (20)</button>
+            <button class="filter-pill" data-scope="International" type="button">International</button>
+            <button class="filter-pill" data-scope="Domestic" type="button">Domestic (India)</button>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <input type="search" id="dest-search-input" class="toolbar-search" placeholder="Search city, country, style…" aria-label="Search destinations" />
+          <select id="dest-region-select" class="toolbar-select" aria-label="Filter by region"></select>
+          <select id="dest-style-select" class="toolbar-select" aria-label="Filter by travel style">
+            <option value="All">All Styles</option>
+            <option value="Honeymoon">Honeymoon</option>
+            <option value="Family">Family</option>
+            <option value="Luxury">Luxury</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Budget">Budget</option>
+            <option value="Weekend">Weekend</option>
+            <option value="Coastal">Coastal</option>
+          </select>
+          <select id="dest-budget-select" class="toolbar-select" aria-label="Filter by budget">
+            <option value="All">All Budgets</option>
+            <option value="Value">Value (&lt;$1,000–$2,000)</option>
+            <option value="Mid-Range">Mid-Range</option>
+            <option value="Premium">Premium</option>
+            <option value="Ultra-Luxury">Ultra-Luxury</option>
+          </select>
+          <select id="dest-sort-select" class="toolbar-select" aria-label="Sort destinations">
+            <option value="featured">Featured Order</option>
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="alpha">Alphabetical (A–Z)</option>
+          </select>
+          <button type="button" class="clear-filters-btn" id="dest-clear-btn">Clear</button>
+        </div>
+
+        <div class="result-meta-bar" id="dest-result-meta"></div>
+        <div class="cards-grid-3d" id="destinations-grid"></div>
+      </div>
+
+      <!-- 3. HOLIDAY PACKAGES & FLAGSHIP TIERS -->
+      <div class="panel-view" data-panel="packages">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">CURATED TIERS &amp; 16 HOLIDAY PACKAGES</div>
+            <h2 class="panel-title">PACKAGES</h2>
+          </div>
+          <p class="panel-lead">Compare our signature Zolo membership tiers alongside destination-specific domestic &amp; international holiday packages.</p>
+        </div>
+
+        <!-- Original 3 Flagship Tiers Preserved -->
+        <div class="packages-grid-3d" id="packages-tiers-grid" style="margin-bottom:54px;"></div>
+
+        <div class="hub-section-head">
+          <div><span class="section-index">ALL COLLECTIONS · 15 CATEGORIES</span><h3>Explore Holiday Packages</h3></div>
+        </div>
+
+        <div class="category-scroll-chips" id="pkg-category-chips"></div>
+
+        <div class="filter-toolbar" style="margin-top:14px;">
+          <input type="search" id="pkg-search-input" class="toolbar-search" placeholder="Search packages, destinations…" aria-label="Search holiday packages" />
+          <select id="pkg-scope-select" class="toolbar-select" aria-label="Domestic or International">
+            <option value="All">Domestic &amp; International</option>
+            <option value="International">International</option>
+            <option value="Domestic">Domestic (India)</option>
+          </select>
+          <select id="pkg-budget-select" class="toolbar-select" aria-label="Package budget">
+            <option value="All">Any Budget</option>
+            <option value="under1000">Under $1,000</option>
+            <option value="1000-2500">$1,000 – $2,500</option>
+            <option value="2500plus">$2,500+</option>
+          </select>
+          <select id="pkg-duration-select" class="toolbar-select" aria-label="Package duration">
+            <option value="All">Any Duration</option>
+            <option value="short">4–5 Days</option>
+            <option value="medium">6+ Days</option>
+          </select>
+          <select id="pkg-type-select" class="toolbar-select" aria-label="Private or Group">
+            <option value="All">Private &amp; Group</option>
+            <option value="Private">Private</option>
+            <option value="Group">Group</option>
+          </select>
+          <select id="pkg-sort-select" class="toolbar-select" aria-label="Sort packages">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Best Rated</option>
+            <option value="duration">Duration</option>
+          </select>
+          <button type="button" class="clear-filters-btn" id="pkg-clear-btn">Clear</button>
+        </div>
+
+        <div class="result-meta-bar" id="pkg-result-meta"></div>
+        <div class="cards-grid-3d" id="holiday-packages-grid"></div>
+      </div>
+
+      <!-- 4. TRAVEL SERVICES -->
+      <div class="panel-view" data-panel="services">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">END-TO-END AGENCY ASSISTANCE</div>
+            <h2 class="panel-title">SERVICES</h2>
+          </div>
+          <p class="panel-lead">Dedicated consultation desks covering flights, stays, ground transfers, visas, insurance, cruises, forex/eSIM, and corporate MICE.</p>
+        </div>
+        <div class="demo-banner">
+          <span>NOTICE</span>
+          <p>Live fares, visa rules, and insurance policy wording are always verified by our travel desk or licensed provider upon enquiry — no fabricated live rates are displayed.</p>
+        </div>
+        <div class="services-grid-3d" id="services-grid"></div>
+      </div>
+
+      <!-- 5. GROUP TOURS, EXPERIENCES & SPECIALIZED COLLECTIONS -->
+      <div class="panel-view" data-panel="groups">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">CURATED DEPARTURES &amp; THEMES</div>
+            <h2 class="panel-title">GROUPS &amp; THEMES</h2>
+          </div>
+          <p class="panel-lead">Fixed sample departure calendars, honeymoon sanctuaries, family escapes, adventure circuits, and educational/corporate cohorts.</p>
+        </div>
+
+        <div class="hub-section-head">
+          <div><span class="section-index">01 / SPECIALIZED COLLECTIONS</span><h3>Curated Travel Audiences</h3></div>
+        </div>
+        <div class="collections-grid" id="groups-collections-grid" style="margin-bottom:52px;"></div>
+
+        <div class="hub-section-head">
+          <div><span class="section-index">02 / SIGNATURE EXPERIENCES</span><h3>Immersive Journey Pillars</h3></div>
+        </div>
+        <div class="experiences-grid-3d" id="experiences-grid" style="margin-bottom:52px;"></div>
+
+        <div class="hub-section-head">
+          <div><span class="section-index">03 / SAMPLE GROUP DEPARTURES</span><h3>Upcoming Group Circuits</h3></div>
+        </div>
+        <div class="cards-grid-3d" id="group-departures-grid"></div>
+      </div>
+
+      <!-- 6. PERSONALIZED 6-STEP TRIP PLANNER -->
+      <div class="panel-view" data-panel="planner">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">CUSTOM JOURNEY BUILDER</div>
+            <h2 class="panel-title">TRIP PLANNER</h2>
+          </div>
+          <p class="panel-lead">Build your dream multi-stop itinerary across six guided steps and submit a complete custom travel enquiry.</p>
+        </div>
+        <div id="trip-planner-root"></div>
+      </div>
+
+      <!-- 7. ABOUT ZOLO, JOURNAL, REVIEWS, FAQS & SUPPORT -->
+      <div class="panel-view" data-panel="about">
+        <div class="panel-header">
+          <div>
+            <div class="panel-eyebrow">OUR PHILOSOPHY &amp; TRUST</div>
+            <h2 class="panel-title">ABOUT ZOLO</h2>
+          </div>
+          <p class="panel-lead">Zolo Tours &amp; Travels transforms global discovery into effortless cinema — blending interactive 3D exploration with full-service agency care.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-orbital-card tilt-3d" data-tilt="12">
+            <div class="orbital-visual">
+              <div class="orb-ring orb-ring--1"></div>
+              <div class="orb-ring orb-ring--2"></div>
+              <div class="orb-ring orb-ring--3"></div>
+              <div class="orb-core">ZOLO</div>
+            </div>
+            <div class="tilt-glare"></div>
+            <p class="about-card-note">Crafted routes across domestic India and global hubs, anchored around our interactive 3D Earth atlas.</p>
+          </div>
+          <div class="about-stats-grid" id="about-stats-grid"></div>
+        </div>
+
+        <!-- Travel Journal -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">TRAVEL JOURNAL</span><h3>Destination Guides &amp; Inspiration</h3></div>
+          </div>
+          <div class="journal-grid" id="about-journal-grid"></div>
+        </div>
+
+        <!-- Sample Guest Stories (clearly marked illustrative!) -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">ILLUSTRATIVE STORIES</span><h3>Sample Traveler Perspectives</h3></div>
+          </div>
+          <div class="testimonials-row" id="about-reviews-grid"></div>
+        </div>
+
+        <!-- Searchable FAQs -->
+        <div class="hub-section">
+          <div class="hub-section-head">
+            <div><span class="section-index">SUPPORT &amp; POLICIES</span><h3>Frequently Asked Questions</h3></div>
+          </div>
+          <div class="faq-list" id="about-faq-list"></div>
+        </div>
+
+        <!-- Configurable Contact & Callback Section -->
+        <div class="contact-card-grid">
+          <div class="contact-info-box">
+            <div class="drawer-eyebrow">CONCIERGE &amp; SUPPORT</div>
+            <h3>Speak With a Travel Expert</h3>
+            <p>Official phone number, office address, and WhatsApp line are configurable in <code>src/data/config.js</code> before production launch.</p>
+            <dl class="contact-dl" id="about-contact-dl"></dl>
+          </div>
+          <form id="contact-form" class="contact-form-box booking-form">
+            <div class="form-row-2">
+              <label class="field"><span>Your Name *</span><input name="name" required placeholder="Full name" /></label>
+              <label class="field"><span>Email *</span><input name="email" type="email" required placeholder="you@domain.com" /></label>
+            </div>
+            <label class="field"><span>Callback Topic</span>
+              <select name="topic">
+                <option>Holiday Package Enquiry</option>
+                <option>Request a Callback</option>
+                <option>Visa / Passport Assistance</option>
+                <option>Group / Corporate Tour</option>
+              </select>
+            </label>
+            <label class="field"><span>Message *</span><textarea name="message" required rows="3" placeholder="Tell us where you'd like to travel…"></textarea></label>
+            <button class="primary-pill-btn full-width" type="submit">Send Support Enquiry</button>
+          </form>
+        </div>
+
+        <div class="about-footer-cta" style="margin-top:32px;">
+          <button class="primary-pill-btn" id="about-book-btn" type="button">Plan a Custom Journey</button>
+          <button class="ghost-pill-btn" id="about-globe-btn" type="button">Return to 3D Globe</button>
+          <button class="ghost-pill-btn" data-route="/privacy-policy" type="button">Privacy</button>
+          <button class="ghost-pill-btn" data-route="/terms" type="button">Terms</button>
+          <button class="ghost-pill-btn" data-route="/cancellation-policy" type="button">Cancellation</button>
+        </div>
+      </div>
+
+      <!-- 8. MULTI-SERVICE SEARCH CONSOLE (/search) -->
+      <div class="panel-view" data-panel="search-hub">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">MULTI-SERVICE TRAVEL ENGINE</div><h2 class="panel-title">SEARCH &amp; BOOK</h2></div>
+          <p class="panel-lead">Flights, Hotels, Villas, Packages, Trains, Buses with interactive seat maps, Cabs, Cruises, Activities &amp; Group Tours.</p>
+        </div>
+        <div id="travel-search-root"></div>
+      </div>
+
+      <!-- 9. UNIFIED 4-STAGE BOOKING FLOW (/booking) -->
+      <div class="panel-view" data-panel="booking-hub">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">4-STAGE DEMO CHECKOUT</div><h2 class="panel-title">BOOKING</h2></div>
+          <p class="panel-lead">Review fare breakdowns, apply demo coupons, complete simulated checkout &amp; download real PDF tickets/vouchers/invoices.</p>
+        </div>
+        <div id="booking-flow-root"></div>
+      </div>
+
+      <!-- 10. VISA ASSISTANCE (/visa) -->
+      <div class="panel-view" data-panel="visa">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">TRAVEL DOCUMENTATION DESK</div><h2 class="panel-title">VISA GUIDE</h2></div>
+          <p class="panel-lead">Checklists and indicative processing guidance across 12+ popular international destinations.</p>
+        </div>
+        <div id="visa-root"></div>
+      </div>
+
+      <!-- 11. FOREX & CURRENCY CONVERTER (/forex) -->
+      <div class="panel-view" data-panel="forex">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">FOREIGN EXCHANGE &amp; CARDS</div><h2 class="panel-title">FOREX</h2></div>
+          <p class="panel-lead">Illustrative INR conversion calculator and multi-currency forex enquiry desk.</p>
+        </div>
+        <div id="forex-root"></div>
+      </div>
+
+      <!-- 12. OFFERS & PROMOTIONS (/offers) -->
+      <div class="panel-view" data-panel="offers">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">COUPONS &amp; SEASONAL DEALS</div><h2 class="panel-title">OFFERS</h2></div>
+          <p class="panel-lead">Copy active demo promo codes and apply them directly inside the 4-stage booking checkout.</p>
+        </div>
+        <div id="offers-root"></div>
+      </div>
+
+      <!-- 13. TRAVEL BLOG & ARTICLES (/blog & /blog/:slug) -->
+      <div class="panel-view" data-panel="blog">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">EDITORIAL JOURNAL</div><h2 class="panel-title">TRAVEL BLOG</h2></div>
+          <p class="panel-lead">Destination timing guides, honeymoon comparisons, and seasonal travel inspiration.</p>
+        </div>
+        <div id="blog-root"></div>
+      </div>
+
+      <!-- 14. LEGAL & POLICY PAGES -->
+      <div class="panel-view" data-panel="legal">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">COMPLIANCE &amp; POLICIES</div><h2 class="panel-title">POLICIES</h2></div>
+        </div>
+        <div id="legal-root"></div>
+      </div>
+
+      <!-- 15. CUSTOMER AUTH (/auth/login & /auth/register) -->
+      <div class="panel-view" data-panel="auth">
+        <div id="auth-root"></div>
+      </div>
+
+      <!-- 16. CUSTOMER DASHBOARD (/dashboard/*) -->
+      <div class="panel-view" data-panel="dashboard">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">CUSTOMER ACCOUNT</div><h2 class="panel-title">DASHBOARD</h2></div>
+        </div>
+        <div id="dashboard-root"></div>
+      </div>
+
+      <!-- 17. B2B AGENT LOGIN (/b2b/login) -->
+      <div class="panel-view" data-panel="b2b-login">
+        <div id="b2b-login-root"></div>
+      </div>
+
+      <!-- 18. B2B AGENT PORTAL (/b2b/*) -->
+      <div class="panel-view" data-panel="b2b">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">PARTNER OPERATIONS</div><h2 class="panel-title">B2B PORTAL</h2></div>
+        </div>
+        <div id="b2b-root"></div>
+      </div>
+
+      <!-- 19. ADMIN CONSOLE (/admin/*) -->
+      <div class="panel-view" data-panel="admin">
+        <div class="panel-header">
+          <div><div class="panel-eyebrow">PLATFORM MANAGEMENT</div><h2 class="panel-title">ADMIN</h2></div>
+        </div>
+        <div id="admin-root"></div>
+      </div>
+
+      <!-- 20. NOT FOUND -->
+      <div class="panel-view" data-panel="not-found">
+        <div class="info-panel" style="text-align:center;padding:56px;">
+          <span class="section-index">404</span>
+          <h3 style="font-family:var(--font-display);font-size:64px;margin:8px 0;font-weight:400;">ROUTE NOT FOUND</h3>
+          <p id="not-found-path" style="margin-bottom:22px;">We couldn't find that view.</p>
+          <button type="button" class="primary-pill-btn" data-route="/">Return to 3D Globe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL FLOATING SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay" aria-hidden="true" role="dialog" aria-label="Global Travel Search">
+    <div class="search-panel">
+      <div class="search-bar-row">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="global-search-input" type="search" placeholder="Search destinations, countries, packages, services (e.g. Paris, Kashmir, Honeymoon, Visa)…" autocomplete="off" />
+        <button id="search-clear-btn" type="button" class="link-btn link-btn--muted" hidden>Clear</button>
+        <button id="search-close-btn" type="button" class="drawer-close" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- PACKAGE DETAIL MODAL -->
+  <div class="modal-overlay" id="pkg-modal-overlay" aria-hidden="true" role="dialog" aria-label="Package Details">
+    <div class="modal-sheet">
+      <button class="modal-close-fab" id="pkg-modal-close" type="button" aria-label="Close package details">✕</button>
+      <div class="modal-scroll" id="pkg-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- SERVICE ENQUIRY MODAL -->
+  <div class="modal-overlay" id="svc-modal-overlay" aria-hidden="true" role="dialog" aria-label="Service Enquiry">
+    <div class="modal-sheet modal-sheet--narrow">
+      <button class="modal-close-fab" id="svc-modal-close" type="button" aria-label="Close service enquiry">✕</button>
+      <div class="modal-scroll modal-scroll--padded" id="svc-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div class="drawer-backdrop" id="wishlist-backdrop" aria-hidden="true"></div>
+  <aside class="booking-drawer" id="wishlist-drawer" aria-hidden="true" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <div><div class="drawer-eyebrow">SAVED FOR LATER</div><h3>Your Wishlist</h3></div>
+      <button class="drawer-close" id="wishlist-close" type="button" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-body"></div>
+  </aside>
+
+  <!-- UPGRADED BOOKING & ENQUIRY DRAWER WITH 3D BOARDING PASS -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="booking-drawer" id="booking-drawer" aria-hidden="true" aria-label="Travel Enquiry">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-eyebrow">ZOLO CONCIERGE DESK</div>
+        <h3>Plan &amp; Enquire</h3>
+      </div>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close booking drawer">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <form id="booking-form" class="booking-form" novalidate>
+        <div id="booking-form-error" class="form-error" role="alert"></div>
+
+        <label class="field">
+          <span>Destination</span>
+          <select id="book-destination" name="destination"></select>
+        </label>
+
+        <label class="field">
+          <span>Selected Package</span>
+          <select id="book-package" name="package"></select>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Service Tier</span>
+            <select id="book-tier" name="tier"></select>
+          </label>
+          <label class="field">
+            <span>Departure City / Code</span>
+            <input type="text" id="book-origin" name="origin" placeholder="MAA / BOM / LON" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Departure Date</span>
+            <input type="date" id="book-date" name="date" required />
+          </label>
+          <label class="field">
+            <span>Return Date</span>
+            <input type="date" id="book-return-date" name="returnDate" />
+          </label>
+        </div>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>Adults</span>
+            <select id="book-adults" name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="6">6+</option></select>
+          </label>
+          <label class="field">
+            <span>Children</span>
+            <select id="book-children" name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select>
+          </label>
+          <label class="field">
+            <span>Rooms</span>
+            <select id="book-rooms" name="rooms"><option value="1" selected>1</option><option value="2">2</option><option value="3">3+</option></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Indicative Budget</span>
+          <select id="book-budget" name="budget">
+            <option>Under $1,000 / guest</option>
+            <option selected>$1,500 – $3,000 / guest</option>
+            <option>$3,000 – $5,000 / guest</option>
+            <option>$5,000+ Luxury Custom</option>
+          </select>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Full Name *</span>
+            <input type="text" id="book-name" name="name" placeholder="Bharath V" required />
+          </label>
+          <label class="field">
+            <span>Phone (Optional)</span>
+            <input type="tel" id="book-phone" name="phone" placeholder="+91 / +1 …" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Email Address *</span>
+          <input type="email" id="book-email" name="email" placeholder="you@domain.com" required />
+        </label>
+
+        <label class="field">
+          <span>Additional Requests</span>
+          <textarea id="book-notes" name="notes" rows="2" placeholder="Honeymoon setup, private transfers, dietary needs…"></textarea>
+        </label>
+
+        <button class="primary-pill-btn full-width" type="submit">Generate 3D Enquiry Pass</button>
+      </form>
+
+      <!-- Live 3D Enquiry Boarding Pass -->
+      <div class="boarding-pass-wrap" id="boarding-pass-wrap" hidden>
+        <div class="boarding-pass tilt-3d" id="boarding-pass" data-tilt="14">
+          <div class="tilt-glare"></div>
+          <div class="bp-top">
+            <span class="bp-brand">ZOLO · TRAVEL ENQUIRY PASS</span>
+            <span class="bp-status">ENQUIRY RECEIVED</span>
+          </div>
+          <div class="bp-route">
+            <div>
+              <span class="bp-code" id="bp-origin">HOME</span>
+              <small>ORIGIN</small>
+            </div>
+            <div class="bp-line"><span></span>✈<span></span></div>
+            <div class="bp-dest">
+              <span class="bp-code" id="bp-code">CDG</span>
+              <small id="bp-city">PARIS</small>
+            </div>
+          </div>
+          <div class="bp-meta">
+            <div><small>TRAVELER</small><strong id="bp-name">Guest</strong></div>
+            <div><small>REFERENCE ID</small><strong id="bp-ref">ZOLO-ENQ-001</strong></div>
+            <div><small>DEPART</small><strong id="bp-date">—</strong></div>
+            <div><small>RETURN</small><strong id="bp-return">—</strong></div>
+            <div><small>PARTY</small><strong id="bp-travelers">2 Adults</strong></div>
+            <div><small>BUDGET</small><strong id="bp-budget">—</strong></div>
+            <div style="grid-column:1 / -1;"><small>PACKAGE / TIER</small><strong id="bp-package">Horizon Escape</strong></div>
+          </div>
+        </div>
+        <p class="bp-note" id="bp-demo-note"></p>
+        <button class="ghost-pill-btn full-width" id="bp-reset-btn" type="button">Submit Another Enquiry</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Custom Orbital Cursor -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="cursor-orbit"></span>
+    <span class="cursor-dot"></span>
+    <span class="cursor-label" id="cursor-label">Enter</span>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
